@@ -14,8 +14,8 @@ test_that("the page shows hotlinked, credited and escaped photographs", {
   expect_match(page, "Ada &lt;script&gt;</a> on", fixed = TRUE)
   expect_match(page, "utm_source=my_blog&amp;utm_medium=referral", fixed = TRUE)
   expect_no_match(page, "<script>", fixed = TRUE)
-  expect_match(page, "<code>a</code>", fixed = TRUE)
-  expect_match(page, "<code>b</code>", fixed = TRUE)
+  expect_match(page, "<span class=\"id\">photo id: a</span>", fixed = TRUE)
+  expect_match(page, "<span class=\"id\">photo id: b</span>", fixed = TRUE)
 
   path <- unsplash_view(photo[1], width = 400)
   page <- paste(readLines(path), collapse = "\n")

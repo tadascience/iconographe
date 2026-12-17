@@ -88,9 +88,9 @@ view_page <- function(photo, width = NULL) {
     "\">\n",
     "<figcaption>",
     unsplash_credit(photo, format = "html"),
-    "<br><code>",
+    "<br><span class=\"id\">photo id: ",
     escape_html(vctrs::field(photo, "id")),
-    "</code></figcaption>\n",
+    "</span></figcaption>\n",
     "</figure>"
   )
   c(
@@ -110,6 +110,7 @@ view_page <- function(photo, width = NULL) {
     "figure { margin: 0; }",
     "img { max-width: 100%; height: auto; }",
     "figcaption { font-size: 0.85rem; margin-top: 0.25rem; }",
+    ".id { color: #6c757d; }",
     "</style>",
     "</head>",
     "<body>",
