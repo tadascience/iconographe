@@ -1,0 +1,75 @@
+---
+title: "Get an Unsplash API key"
+---
+
+```{r, include = FALSE}
+# Code is shown, never run: the website is built without a key.
+knitr::opts_chunk$set(eval = FALSE)
+```
+
+iconographe talks to Unsplash with an **access key**. It is free, and it is yours: each person who uses the package registers their own application and uses its key.
+
+## Register an application
+
+1. Create an account on [Unsplash](https://unsplash.com/join), or log in.
+2. Go to [your applications](https://unsplash.com/oauth/applications), choose **New Application**, and accept the API's terms.
+3. Give it a name and a description. The name shows in the links that credit photographers, so the name of your blog is a good one. It must not contain "Unsplash".
+
+The page of your application then shows two keys:
+
+- The **access key** is the one iconographe needs.
+- The **secret key** is for applications that act on behalf of Unsplash users. iconographe never needs it: leave it where it is.
+
+Permissions can stay as they are. **Public access** is enough.
+
+## Give it to R
+
+Open your `.Renviron` file:
+
+```{r}
+usethis::edit_r_environ()
+```
+
+Add two lines, with your access key and the name of your application:
+
+```
+UNSPLASH_ACCESS_KEY=<your access key>
+UNSPLASH_APP_NAME=<the name of your application>
+```
+
+Save the file and restart R. Check that it works, with a search that takes one request:
+
+```{r}
+library(iconographe)
+unsplash_search("conflict bird", per_page = 1)
+```
+
+If Unsplash refuses the key, the error says so. The usual reason is that the secret key was copied instead of the access key.
+
+## Keep it private
+
+- Do not write the key in a script or a document, and do not commit the `.Renviron` of a project.
+- iconographe only sends it to Unsplash's API. It is never in printed results, in errors, or in the Markdown and front matter it generates.
+- To render documents on GitHub Actions, store the key as a [secret](https://docs.github.com/en/actions/security-for-github-actions/security-guides/using-secrets-in-github-actions), and pass it in the `UNSPLASH_ACCESS_KEY` environment variable. Or keep the Markdown of the photograph in the document, which then needs no key.
+- If the key leaks, register a new application and delete the old one.
+
+## How many requests
+
+A new application is in demo mode, with 50 requests an hour. That is plenty to illustrate blog posts:
+
+| Function | Requests |
+| --- | --- |
+| `unsplash_search()` | one per page |
+| `unsplash_random()` | one |
+| `unsplash_photo()` | one per photograph not yet seen in the session |
+| `unsplash_markdown()`, `unsplash_front_matter()`, `unsplash_use()` | one per photograph, the first time in the session |
+| `unsplash_view()` | none for photographs already found |
+| `unsplash_credit()`, `unsplash_url()` | none |
+
+After a request, this tells how many are left:
+
+```{r}
+unsplash_rate_limit()
+```
+
+Unsplash raises the limit for applications it approves for production, from the page of your application.

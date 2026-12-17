@@ -1,0 +1,85 @@
+---
+title: "A photograph for a blog post"
+---
+
+```{r, include = FALSE}
+# Code is shown, never run: the website is built without a key.
+knitr::opts_chunk$set(eval = FALSE)
+```
+
+<!-- The output of unsplash_markdown(), pasted: the website needs no key. -->
+![person taking photo using Canon camera in shallow focus lens](https://images.unsplash.com/photo-1513031300226-c8fb12de9ade?ixid=M3wxMTY1ODMyfDB8MXxhbGx8fHx8fHx8fHwxNzk3NTAwMTUyfA&ixlib=rb-4.1.0&w=1200)\
+Photo by [Ailbhe Flynn](https://unsplash.com/@aflynnn?utm_source=iconographe&utm_medium=referral) on [Unsplash](https://unsplash.com/?utm_source=iconographe&utm_medium=referral)
+
+From an idea to a credited photograph at the top of a post, without leaving R. You need an [access key](api-key.html).
+
+## Find it
+
+```{r}
+library(iconographe)
+
+photos <- unsplash_search("camera", orientation = "landscape")
+photos
+```
+
+The results are a tibble: filter and sort them as any other, for example to leave out sponsored photographs.
+
+```{r}
+library(dplyr)
+
+photos <- photos |>
+  filter(is.na(sponsor), width >= 3000)
+```
+
+## Look at it
+
+In RStudio, click the id of a photograph to preview it. To see all of them, with their credits and ids:
+
+```{r}
+unsplash_view(photos$photo)
+```
+
+Previewing does not count as using a photograph.
+
+## Use it
+
+Pick one by its row, or by its id:
+
+```{r}
+photo <- photos$photo[3]
+photo <- unsplash_photo("jkZs3Oi9pq0")$photo
+```
+
+Then, depending on where it goes:
+
+```{r}
+# In the text: the image and its credit, in Markdown
+unsplash_markdown(photo, width = 1200)
+
+# In the front matter of a hugodown post, such as the tidyverse blog's
+unsplash_front_matter(photo)
+
+# In the front matter of a Quarto post
+unsplash_front_matter(photo, format = "quarto")
+```
+
+Both tell Unsplash that the photograph is used, which counts on its photographer's statistics. Quarto does not show a credit for the `image` of its front matter: add one to the post.
+
+```{r}
+unsplash_credit(photo)
+```
+
+## In a document that runs R
+
+`unsplash_markdown()` also works from a chunk, and puts the photograph in the document. Cache the chunk, so that only the first render makes requests and registers the use:
+
+````
+```{r}`r ''`
+#| echo: false
+#| cache: true
+photo <- iconographe::unsplash_photo("jkZs3Oi9pq0")$photo
+iconographe::unsplash_markdown(photo, width = 1200)
+```
+````
+
+Or run it once in the console and paste the result: the document then needs neither R nor a key.

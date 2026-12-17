@@ -2,7 +2,7 @@
 <!-- README.md is generated from README.Rmd. Render it with an access key to
      show results: it makes one search, and registers the use of one photograph. -->
 
-# iconographe
+# iconographe <img src="man/figures/logo.svg" align="right" height="139" alt="" />
 
 <!-- badges: start -->
 

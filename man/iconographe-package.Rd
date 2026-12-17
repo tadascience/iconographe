@@ -11,6 +11,7 @@ Helps include a photograph in a blog post or document. Searches the 'Unsplash' A
 \seealso{
 Useful links:
 \itemize{
+  \item \url{https://tada.science/iconographe/}
   \item \url{https://github.com/tadascience/iconographe}
   \item Report bugs at \url{https://github.com/tadascience/iconographe/issues}
 }
