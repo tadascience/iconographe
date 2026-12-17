@@ -23,6 +23,13 @@ test_that("photographs are parsed from the API's objects", {
   )
 })
 
+test_that("times are parsed in UTC, with an offset or Z, as the API writes them", {
+  expect_equal(
+    parse_time(c("2017-03-08T11:44:19Z", "2016-05-03T11:00:28-04:00", NA)),
+    as.POSIXct(c("2017-03-08 11:44:19", "2016-05-03 15:00:28", NA), tz = "UTC")
+  )
+})
+
 test_that("missing fields become NA", {
   incomplete <- fake_photo("a")
   incomplete$description <- NULL
