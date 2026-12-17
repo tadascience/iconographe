@@ -5,14 +5,28 @@
 \alias{unsplash_markdown}
 \title{Credit Unsplash photographs}
 \usage{
-unsplash_credit(photo, format = c("markdown", "html", "text"))
+unsplash_credit(
+  photo,
+  format = c("markdown", "html", "text"),
+  mention = getOption("iconographe.mention", TRUE)
+)
 
-unsplash_markdown(photo, width = NULL, alt = NULL, track = TRUE)
+unsplash_markdown(
+  photo,
+  width = NULL,
+  alt = NULL,
+  track = TRUE,
+  mention = getOption("iconographe.mention", TRUE)
+)
 }
 \arguments{
 \item{photo}{Photographs, as in the \code{photo} column of \code{\link[=unsplash_search]{unsplash_search()}}.}
 
 \item{format}{\code{"markdown"}, \code{"html"} or \code{"text"} (no links).}
+
+\item{mention}{Mention iconographe after the credit: "Photo by Photographer
+on Unsplash, via iconographe". Set the \code{iconographe.mention} option to
+\code{FALSE} to leave it out everywhere.}
 
 \item{width}{Width of the image in pixels, \code{NULL} for Unsplash's regular
 size (1080 pixels wide). See \code{\link[=unsplash_url]{unsplash_url()}}.}

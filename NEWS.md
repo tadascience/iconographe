@@ -1,5 +1,8 @@
 # iconographe (development version)
 
+* `unsplash_credit()` and `unsplash_markdown()` mention iconographe after the
+  credit. `mention = FALSE`, or the `iconographe.mention` option, leaves it
+  out.
 * `unsplash_photo()` gets photographs by id, and `unsplash_random()` random
   photographs, all or matching some criteria (#5).
 * `unsplash_front_matter()` gives the YAML that records a photograph and its

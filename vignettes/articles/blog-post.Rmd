@@ -9,7 +9,7 @@ knitr::opts_chunk$set(eval = FALSE)
 
 <!-- The output of unsplash_markdown(), pasted: the website needs no key. -->
 ![person taking photo using Canon camera in shallow focus lens](https://images.unsplash.com/photo-1513031300226-c8fb12de9ade?ixid=M3wxMTY1ODMyfDB8MXxhbGx8fHx8fHx8fHwxNzk3NTAwMTUyfA&ixlib=rb-4.1.0&w=1200)\
-Photo by [Ailbhe Flynn](https://unsplash.com/@aflynnn?utm_source=iconographe&utm_medium=referral) on [Unsplash](https://unsplash.com/?utm_source=iconographe&utm_medium=referral)
+Photo by [Ailbhe Flynn](https://unsplash.com/@aflynnn?utm_source=iconographe&utm_medium=referral) on [Unsplash](https://unsplash.com/?utm_source=iconographe&utm_medium=referral), via [iconographe](https://tada.science/iconographe/)
 
 From an idea to a credited photograph at the top of a post, without leaving R. You need an [access key](api-key.html).
 
@@ -83,3 +83,9 @@ iconographe::unsplash_markdown(photo, width = 1200)
 ````
 
 Or run it once in the console and paste the result: the document then needs neither R nor a key.
+
+The credit ends with a mention of iconographe. To leave it out, use `mention = FALSE`, or for every photograph:
+
+```{r}
+options(iconographe.mention = FALSE)
+```
