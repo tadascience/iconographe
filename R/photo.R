@@ -167,28 +167,6 @@ is_unsplash_photo <- function(x) {
   inherits(x, "unsplash_photo")
 }
 
-# The tibble of search results: one row per photograph, the photographs
-# themselves in `photo`, and a few plain columns to explore them.
-photos_tibble <- function(photo) {
-  width <- vctrs::field(photo, "width")
-  height <- vctrs::field(photo, "height")
-  description <- vctrs::field(photo, "description")
-  alt <- vctrs::field(photo, "alt_description")
-
-  tibble::tibble(
-    photo = photo,
-    id = vctrs::field(photo, "id"),
-    photographer = vctrs::field(photo, "photographer"),
-    sponsor = vctrs::field(photo, "sponsor"),
-    width = width,
-    height = height,
-    aspect_ratio = width / height,
-    color = vctrs::field(photo, "color"),
-    description = coalesce_chr(description, alt),
-    created_at = vctrs::field(photo, "created_at")
-  )
-}
-
 coalesce_chr <- function(x, y) {
   missing <- is.na(x)
   x[missing] <- y[missing]

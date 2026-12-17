@@ -77,15 +77,14 @@ test_that("the tibble has the same columns, with or without results", {
     names(some),
     c(
       "photo",
-      "id",
       "photographer",
-      "sponsor",
+      "aspect_ratio",
+      "description",
+      "created_at",
       "width",
       "height",
-      "aspect_ratio",
       "color",
-      "description",
-      "created_at"
+      "sponsor"
     )
   )
   expect_equal(some$aspect_ratio, 1.5)
@@ -117,19 +116,37 @@ test_that("the photo column survives dplyr verbs", {
     fake_photo
   )))
 
-  out <- dplyr::arrange(photos, dplyr::desc(id))
+  out <- dplyr::arrange(photos, dplyr::desc(as.character(photo)))
   expect_equal(as.character(out$photo), c("c", "b", "a"))
+  expect_s3_class(out, "iconographe_photos")
 
-  out <- dplyr::filter(photos, id != "b")
+  out <- dplyr::filter(photos, as.character(photo) != "b")
   expect_equal(as.character(out$photo), c("a", "c"))
+  expect_s3_class(out, "iconographe_photos")
 
   out <- dplyr::bind_rows(photos[1, ], photos[3, ])
+  expect_s3_class(out, "iconographe_photos")
   expect_s3_class(out$photo, "unsplash_photo")
   expect_equal(as.character(out$photo), c("a", "c"))
+
+  out <- vctrs::vec_rbind(photos[1, ], tibble::as_tibble(photos[2, ]))
+  expect_equal(as.character(out$photo), c("a", "b"))
 })
 
-test_that("search results print as a tibble", {
-  skip_if_not_installed("pillar")
+test_that("search results print the columns that help to choose", {
   photos <- photos_tibble(photos_from_json(lapply(c("a", "b"), fake_photo)))
   expect_snapshot(print(photos, width = 100))
+
+  # A sponsored photograph shows the sponsor column.
+  sponsored <- photos_tibble(photos_from_json(list(
+    fake_photo("a"),
+    fake_sponsored_photo("b")
+  )))
+  expect_snapshot(print(sponsored, width = 100))
+
+  # Columns the user adds show, and so do quiet columns they select.
+  skip_if_not_installed("dplyr")
+  scored <- dplyr::mutate(photos, score = c(2, 1))
+  expect_snapshot(print(scored, width = 100))
+  expect_snapshot(print(dplyr::select(photos, photo, width), width = 100))
 })

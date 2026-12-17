@@ -15,18 +15,58 @@
     Output
       [1] "a" "b"
 
-# search results print as a tibble
+# search results print the columns that help to choose
 
     Code
       print(photos, width = 100)
     Output
-      # A tibble: 2 x 10
-        photo      id    photographer   sponsor width height aspect_ratio color  
-        <unsplash> <chr> <chr>          <chr>   <int>  <int>        <dbl> <chr>  
-      1 a          a     Photographer a <NA>     6000   4000          1.5 #60544D
-      2 b          b     Photographer b <NA>     6000   4000          1.5 #60544D
-        description      created_at         
-        <chr>            <dttm>             
-      1 Description of a 2024-05-03 15:00:28
-      2 Description of b 2024-05-03 15:00:28
+      # A tibble: 2 × 9
+        photo      photographer   aspect_ratio description      created_at         
+        <unsplash> <chr>                 <dbl> <chr>            <dttm>             
+      1 a          Photographer a          1.5 Description of a 2024-05-03 15:00:28
+      2 b          Photographer b          1.5 Description of b 2024-05-03 15:00:28
+      # Also: width, height, color, sponsor
+
+---
+
+    Code
+      print(sponsored, width = 100)
+    Output
+      # A tibble: 2 × 9
+        photo      photographer   aspect_ratio description      created_at         
+        <unsplash> <chr>                 <dbl> <chr>            <dttm>             
+      1 a          Photographer a          1.5 Description of a 2024-05-03 15:00:28
+      2 b          Photographer b          1.5 Description of b 2024-05-03 15:00:28
+        sponsor   
+        <chr>     
+      1 <NA>      
+      2 Fake Brand
+      # Also: width, height, color
+
+---
+
+    Code
+      print(scored, width = 100)
+    Output
+      # A tibble: 2 × 10
+        photo      photographer   aspect_ratio description      created_at         
+        <unsplash> <chr>                 <dbl> <chr>            <dttm>             
+      1 a          Photographer a          1.5 Description of a 2024-05-03 15:00:28
+      2 b          Photographer b          1.5 Description of b 2024-05-03 15:00:28
+        score
+        <dbl>
+      1     2
+      2     1
+      # Also: width, height, color, sponsor
+
+---
+
+    Code
+      print(dplyr::select(photos, photo, width), width = 100)
+    Output
+      # A tibble: 2 × 2
+        photo      width
+        <unsplash> <int>
+      1 a           6000
+      2 b           6000
 

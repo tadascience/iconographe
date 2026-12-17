@@ -20,7 +20,7 @@ test_that("search sends the query and its options", {
   expect_equal(url$query$order_by, "relevant")
   expect_null(url$query$client_id)
 
-  expect_equal(photos$id, c("a", "b"))
+  expect_equal(as.character(photos$photo), c("a", "b"))
   expect_equal(attr(photos, "total"), 2L)
 })
 
@@ -47,7 +47,7 @@ test_that("search fetches several pages, and stops at the last", {
 
   photos <- unsplash_search("cats", per_page = 2, pages = 5)
   expect_length(api$list, 2)
-  expect_equal(photos$id, c("a", "b", "c"))
+  expect_equal(as.character(photos$photo), c("a", "b", "c"))
   expect_equal(httr2::url_parse(api$list[[2]]$url)$query$page, "2")
 })
 
