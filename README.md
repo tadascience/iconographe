@@ -40,7 +40,7 @@ library(iconographe)
 #    UNSPLASH_ACCESS_KEY=...
 
 # 2. Search: a tibble with one photograph per row
-photos <- unsplash_search("modern architecture", orientation = "landscape")
+photos <- unsplash_search("conflict bird", orientation = "landscape")
 photos
 
 # 3. Preview a photograph in the Viewer pane or the browser

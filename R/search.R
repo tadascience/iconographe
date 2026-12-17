@@ -42,7 +42,7 @@
 #'   Its `total` attribute is the number of photographs matching the query.
 #' @export
 #' @examplesIf nzchar(Sys.getenv("UNSPLASH_ACCESS_KEY"))
-#' unsplash_search("modern architecture", orientation = "landscape")
+#' unsplash_search("conflict bird", orientation = "landscape")
 unsplash_search <- function(
   query,
   ...,

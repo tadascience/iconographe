@@ -3,7 +3,7 @@ test_that("search sends the query and its options", {
   api <- local_api(fake_response(fake_search_page(c("a", "b"))))
 
   photos <- unsplash_search(
-    "modern architecture",
+    "conflict bird",
     orientation = "landscape",
     color = "blue",
     collections = c("1", "2"),
@@ -12,7 +12,7 @@ test_that("search sends the query and its options", {
 
   url <- httr2::url_parse(api$list[[1]]$url)
   expect_equal(url$path, "/search/photos")
-  expect_equal(url$query$query, "modern architecture")
+  expect_equal(url$query$query, "conflict bird")
   expect_equal(url$query$orientation, "landscape")
   expect_equal(url$query$color, "blue")
   expect_equal(url$query$collections, "1,2")

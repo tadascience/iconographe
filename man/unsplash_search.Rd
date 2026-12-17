@@ -75,6 +75,6 @@ photograph for use does.
 }
 \examples{
 \dontshow{if (nzchar(Sys.getenv("UNSPLASH_ACCESS_KEY"))) withAutoprint(\{ # examplesIf}
-unsplash_search("modern architecture", orientation = "landscape")
+unsplash_search("conflict bird", orientation = "landscape")
 \dontshow{\}) # examplesIf}
 }
