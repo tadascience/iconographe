@@ -1,0 +1,22 @@
+Package: iconographe
+Title: Find, Preview and Credit 'Unsplash' Photographs for Blogs and Documents
+Version: 0.0.0.9000
+Authors@R: c(
+    person("Romain", "François", email = "romain@tada.science",
+        role = c("aut", "cre")),
+    person("tada.science", role = "cph"))
+Description: Helps include a photograph in a blog post or document. Searches
+    the 'Unsplash' API <https://unsplash.com/documentation> from R, returns
+    tidy tibbles of photographs that can be previewed from the console,
+    generates credited Markdown and front matter, and registers the use of
+    a chosen photograph as the 'Unsplash' API guidelines require. Not
+    affiliated with 'Unsplash'.
+License: MIT + file LICENSE
+URL: https://github.com/tadascience/iconographe
+BugReports: https://github.com/tadascience/iconographe/issues
+Depends:
+    R (>= 4.2)
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+Config/testthat/edition: 3
+Config/roxygen2/version: 8.1.2

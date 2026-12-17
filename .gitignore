@@ -1,0 +1,6 @@
+.Rproj.user
+*.Rproj
+.Rhistory
+.RData
+.Renviron
+.claude/settings.local.json
