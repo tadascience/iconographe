@@ -20,11 +20,11 @@
     Code
       print(photos, width = 100)
     Output
-      # A tibble: 2 x 9
-        photo      id    photographer   width height aspect_ratio color  
-        <unsplash> <chr> <chr>          <int>  <int>        <dbl> <chr>  
-      1 a          a     Photographer a  6000   4000          1.5 #60544D
-      2 b          b     Photographer b  6000   4000          1.5 #60544D
+      # A tibble: 2 x 10
+        photo      id    photographer   sponsor width height aspect_ratio color  
+        <unsplash> <chr> <chr>          <chr>   <int>  <int>        <dbl> <chr>  
+      1 a          a     Photographer a <NA>     6000   4000          1.5 #60544D
+      2 b          b     Photographer b <NA>     6000   4000          1.5 #60544D
         description      created_at         
         <chr>            <dttm>             
       1 Description of a 2024-05-03 15:00:28

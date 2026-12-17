@@ -79,6 +79,7 @@ test_that("the tibble has the same columns, with or without results", {
       "photo",
       "id",
       "photographer",
+      "sponsor",
       "width",
       "height",
       "aspect_ratio",
@@ -88,6 +89,18 @@ test_that("the tibble has the same columns, with or without results", {
     )
   )
   expect_equal(some$aspect_ratio, 1.5)
+})
+
+test_that("sponsored photographs name their sponsor, others have NA", {
+  photo <- photos_from_json(list(fake_photo("a"), fake_sponsored_photo("b")))
+  expect_equal(vctrs::field(photo, "sponsor"), c(NA, "Fake Brand"))
+  expect_equal(
+    vctrs::field(photo, "photographer"),
+    c("Photographer a", "Photographer b")
+  )
+
+  photos <- photos_tibble(photo)
+  expect_equal(photos$sponsor, c(NA, "Fake Brand"))
 })
 
 test_that("description falls back to the alternative text", {

@@ -71,6 +71,18 @@ fake_photo <- function(id, name = paste("Photographer", id), ...) {
   )
 }
 
+fake_sponsored_photo <- function(id, sponsor = "Fake Brand") {
+  fake_photo(
+    id,
+    sponsorship = list(
+      impression_urls = list(),
+      tagline = "A fake tagline",
+      tagline_url = "https://example.com",
+      sponsor = list(id = "sponsor-1", username = "fakebrand", name = sponsor)
+    )
+  )
+}
+
 fake_search_page <- function(ids, total = length(ids), total_pages = 1L) {
   list(
     total = total,

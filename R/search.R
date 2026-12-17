@@ -29,6 +29,9 @@
 #'   * `photo`: the photographs, an `<unsplash_photo>` vector.
 #'   * `id`, `photographer`: the photograph's id and the name of its
 #'     photographer.
+#'   * `sponsor`: the brand that sponsors the photograph, or `NA`. Unsplash
+#'     mixes sponsored photographs into search results; leave them out with
+#'     `dplyr::filter(photos, is.na(sponsor))`.
 #'   * `width`, `height`, `aspect_ratio`: dimensions of the original, in
 #'     pixels.
 #'   * `color`: the dominant colour, as a hexadecimal code.

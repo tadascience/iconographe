@@ -50,6 +50,9 @@ A tibble with one row per photograph and columns:
 \item \code{photo}: the photographs, an \verb{<unsplash_photo>} vector.
 \item \code{id}, \code{photographer}: the photograph's id and the name of its
 photographer.
+\item \code{sponsor}: the brand that sponsors the photograph, or \code{NA}. Unsplash
+mixes sponsored photographs into search results; leave them out with
+\code{dplyr::filter(photos, is.na(sponsor))}.
 \item \code{width}, \code{height}, \code{aspect_ratio}: dimensions of the original, in
 pixels.
 \item \code{color}: the dominant colour, as a hexadecimal code.
