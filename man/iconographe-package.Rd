@@ -4,11 +4,11 @@
 \name{iconographe-package}
 \alias{iconographe}
 \alias{iconographe-package}
-\title{iconographe: Find, Preview and Credit 'Unsplash' Photographs for Blogs and Documents}
+\title{iconographe: Find, Preview and Credit 'Unsplash' Photographs}
 \description{
 \if{html}{\figure{logo.svg}{options: style='float: right' alt='logo' width='120'}}
 
-Helps include a photograph in a blog post or document. Searches the 'Unsplash' API \url{https://unsplash.com/documentation} from R, returns tidy tibbles of photographs that can be previewed from the console, generates credited Markdown and front matter, and registers the use of a chosen photograph as the 'Unsplash' API guidelines require. Not affiliated with 'Unsplash'.
+Find a photograph for a blog post or document without leaving the console. Search the 'Unsplash' API \url{https://unsplash.com/documentation}, get tidy tibbles of photographs, preview them, and generate 'Markdown' or front matter that credits the photographer. Using a photograph is registered with 'Unsplash', as its API guidelines require. Not affiliated with 'Unsplash'.
 }
 \seealso{
 Useful links:

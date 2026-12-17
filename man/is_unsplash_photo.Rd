@@ -16,3 +16,10 @@ column of \code{\link[=unsplash_search]{unsplash_search()}}.
 \description{
 Test if an object is a vector of Unsplash photographs
 }
+\examples{
+is_unsplash_photo("6zR3rFwom1s")
+\dontshow{if (nzchar(Sys.getenv("UNSPLASH_ACCESS_KEY"))) withAutoprint(\{ # examplesIf}
+photos <- unsplash_search("conflict bird")
+is_unsplash_photo(photos$photo)
+\dontshow{\}) # examplesIf}
+}

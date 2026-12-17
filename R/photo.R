@@ -186,6 +186,11 @@ as.character.unsplash_photo <- function(x, ...) {
 #' @returns `TRUE` if `x` is a vector of photographs, as in the `photo`
 #'   column of [unsplash_search()].
 #' @export
+#' @examples
+#' is_unsplash_photo("6zR3rFwom1s")
+#' @examplesIf nzchar(Sys.getenv("UNSPLASH_ACCESS_KEY"))
+#' photos <- unsplash_search("conflict bird")
+#' is_unsplash_photo(photos$photo)
 is_unsplash_photo <- function(x) {
   inherits(x, "unsplash_photo")
 }
