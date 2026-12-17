@@ -1,5 +1,7 @@
 # iconographe (development version)
 
+* `unsplash_photo()` gets photographs by id, and `unsplash_random()` random
+  photographs, all or matching some criteria (#5).
 * `unsplash_front_matter()` gives the YAML that records a photograph and its
   photographer in a blog post, for hugodown sites such as the tidyverse blog
   or for Quarto, and registers its use with Unsplash (#11).

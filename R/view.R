@@ -139,8 +139,20 @@ photos_by_id <- function(ids, call = rlang::caller_env()) {
   photos <- lapply(ids, function(id) {
     if (!exists(id, envir = the$seen, inherits = FALSE)) {
       req <- unsplash_request(c("photos", id), call = call)
-      body <- unsplash_perform(req, call = call)$body
-      remember_photos(photos_from_json(list(body)))
+      body <- rlang::try_fetch(
+        unsplash_perform(req, call = call)$body,
+        iconographe_error_not_found = function(cnd) {
+          # Say which one: there may be several.
+          cli::cli_abort(
+            "No photograph with id {.val {id}} on Unsplash.",
+            class = setdiff(class(cnd), c("rlang_error", "error", "condition")),
+            status = cnd$status,
+            call = call
+          )
+        }
+      )
+      # Its id may differ from the one asked, when that is a page's slug.
+      return(remember_photos(photos_from_json(list(body))))
     }
     get(id, envir = the$seen, inherits = FALSE)
   })
