@@ -6,20 +6,44 @@ test_that("credits link the photographer and Unsplash, with the application's na
     unclass(unsplash_credit(photo)),
     paste0(
       "Photo by [Ada Lovelace](https://unsplash.com/@user_a?utm_source=my_blog&utm_medium=referral)",
-      " on [Unsplash](https://unsplash.com/?utm_source=my_blog&utm_medium=referral)"
+      " on [Unsplash](https://unsplash.com/?utm_source=my_blog&utm_medium=referral)",
+      ", via [iconographe](https://tada.science/iconographe/)"
     )
   )
   expect_equal(
     unsplash_credit(photo, format = "html"),
     paste0(
       "Photo by <a href=\"https://unsplash.com/@user_a?utm_source=my_blog&amp;utm_medium=referral\">Ada Lovelace</a>",
-      " on <a href=\"https://unsplash.com/?utm_source=my_blog&amp;utm_medium=referral\">Unsplash</a>"
+      " on <a href=\"https://unsplash.com/?utm_source=my_blog&amp;utm_medium=referral\">Unsplash</a>",
+      ", via <a href=\"https://tada.science/iconographe/\">iconographe</a>"
     )
   )
   expect_equal(
     unsplash_credit(photo, format = "text"),
-    "Photo by Ada Lovelace on Unsplash"
+    "Photo by Ada Lovelace on Unsplash, via iconographe"
   )
+})
+
+test_that("the mention of iconographe can be left out", {
+  withr::local_options(iconographe.app_name = "my_blog")
+  photo <- photos_from_json(list(fake_photo("a")))
+  plain <- "Photo by Photographer a on Unsplash"
+
+  expect_equal(unsplash_credit(photo, "text", mention = FALSE), plain)
+  expect_no_match(
+    unsplash_markdown(photo, track = FALSE, mention = FALSE),
+    "tada.science",
+    fixed = TRUE
+  )
+  withr::local_options(iconographe.mention = FALSE)
+  expect_equal(unsplash_credit(photo, "text"), plain)
+  expect_no_match(
+    unsplash_markdown(photo, track = FALSE),
+    "tada.science",
+    fixed = TRUE
+  )
+
+  expect_error(unsplash_credit(photo, mention = NA), "must be `TRUE` or")
 })
 
 test_that("names are escaped", {
@@ -101,4 +125,11 @@ test_that("Markdown goes into knitr documents as is", {
   photo <- photos_from_json(list(fake_photo("a")))
   out <- knitr::knit_print(unsplash_credit(photo))
   expect_s3_class(out, "knit_asis")
+})
+
+test_that("no photographs give no credit and no Markdown", {
+  photo <- photos_from_json(list())
+  expect_length(unsplash_credit(photo), 0)
+  expect_length(unsplash_credit(photo, "text"), 0)
+  expect_length(unsplash_markdown(photo), 0)
 })

@@ -83,7 +83,7 @@ view_page <- function(photo, width = NULL) {
     escape_html(alt),
     "\">\n",
     "<figcaption>",
-    unsplash_credit(photo, format = "html"),
+    unsplash_credit(photo, format = "html", mention = FALSE),
     "<br><span class=\"id\">photo id: ",
     escape_html(vctrs::field(photo, "id")),
     "</span></figcaption>\n",

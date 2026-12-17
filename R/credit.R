@@ -27,6 +27,9 @@
 #' @param alt Alternative text of the image, one per photograph. By default,
 #'   the photograph's alternative text from Unsplash, or its description.
 #' @param track Register the use of the photograph with Unsplash.
+#' @param mention Mention iconographe after the credit: "Photo by Photographer
+#'   on Unsplash, via iconographe". Set the `iconographe.mention` option to
+#'   `FALSE` to leave it out everywhere.
 #'
 #' @returns A character vector with one element per photograph, of class
 #'   `iconographe_markdown` for `unsplash_markdown()` and for
@@ -39,9 +42,14 @@
 #' photos <- unsplash_search("conflict bird")
 #' unsplash_credit(photos$photo[1])
 #' unsplash_markdown(photos$photo[1], width = 800)
-unsplash_credit <- function(photo, format = c("markdown", "html", "text")) {
+unsplash_credit <- function(
+  photo,
+  format = c("markdown", "html", "text"),
+  mention = getOption("iconographe.mention", TRUE)
+) {
   check_photo(photo)
   format <- rlang::arg_match(format)
+  check_bool(mention)
 
   name <- vctrs::field(photo, "photographer")
   name <- ifelse(is.na(name), vctrs::field(photo, "username"), name)
@@ -70,12 +78,29 @@ unsplash_credit <- function(photo, format = c("markdown", "html", "text")) {
     ),
     text = paste0("Photo by ", name, " on Unsplash")
   )
+  if (mention) {
+    via <- switch(
+      format,
+      markdown = paste0("[iconographe](", website, ")"),
+      html = paste0("<a href=\"", website, "\">iconographe</a>"),
+      text = "iconographe"
+    )
+    out <- paste0(out, ", via ", via)
+  }
+  # paste0() makes one string of no photographs.
+  out <- out[seq_along(photo)]
   if (format == "markdown") new_markdown(out) else out
 }
 
 #' @rdname unsplash_credit
 #' @export
-unsplash_markdown <- function(photo, width = NULL, alt = NULL, track = TRUE) {
+unsplash_markdown <- function(
+  photo,
+  width = NULL,
+  alt = NULL,
+  track = TRUE,
+  mention = getOption("iconographe.mention", TRUE)
+) {
   check_photo(photo)
   check_bool(track)
   if (is.null(alt)) {
@@ -91,7 +116,7 @@ unsplash_markdown <- function(photo, width = NULL, alt = NULL, track = TRUE) {
   } else {
     unsplash_url(photo, width = width)
   }
-  credit <- unsplash_credit(photo, format = "markdown")
+  credit <- unsplash_credit(photo, format = "markdown", mention = mention)
   # One paragraph, with a line break: Pandoc and Quarto make a figure of an
   # image alone in its paragraph, and show its alternative text as a caption.
   out <- paste0(
@@ -101,13 +126,15 @@ unsplash_markdown <- function(photo, width = NULL, alt = NULL, track = TRUE) {
     url,
     ")\\\n",
     credit
-  )
+  )[seq_along(photo)]
 
   if (track) {
     unsplash_use(photo)
   }
   new_markdown(out)
 }
+
+website <- "https://tada.science/iconographe/"
 
 # Links back to Unsplash carry the application's name, as the API
 # guidelines require. Appended to the URL as it is, rather than rebuilt,

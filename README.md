@@ -109,7 +109,7 @@ For Quarto, `format = "quarto"` adds the image and its alternative text.
 post <- unsplash_markdown(photo, width = 800)
 cat(post)
 #> ![Three small birds perched together on a thin wire against a white background](https://images.unsplash.com/photo-1515923152115-758a6b16f35e?ixid=M3wxMTY1ODMyfDB8MXxzZWFyY2h8MXx8Y29uZmxpY3QlMjBiaXJkfGVufDB8MHx8fDE3OTc0OTQxNDh8MA&ixlib=rb-4.1.0&w=800)\
-#> Photo by [Glen Carrie](https://unsplash.com/@glencarrie?utm_source=iconographe&utm_medium=referral) on [Unsplash](https://unsplash.com/?utm_source=iconographe&utm_medium=referral)
+#> Photo by [Glen Carrie](https://unsplash.com/@glencarrie?utm_source=iconographe&utm_medium=referral) on [Unsplash](https://unsplash.com/?utm_source=iconographe&utm_medium=referral), via [iconographe](https://tada.science/iconographe/)
 ```
 
 In an R Markdown or Quarto document, its result goes into the document
@@ -120,7 +120,8 @@ background](https://images.unsplash.com/photo-1515923152115-758a6b16f35e?ixid=M3
 Photo by [Glen
 Carrie](https://unsplash.com/@glencarrie?utm_source=iconographe&utm_medium=referral)
 on
-[Unsplash](https://unsplash.com/?utm_source=iconographe&utm_medium=referral)
+[Unsplash](https://unsplash.com/?utm_source=iconographe&utm_medium=referral),
+via [iconographe](https://tada.science/iconographe/)
 
 See a [complete Quarto
 example](https://github.com/tadascience/iconographe/blob/main/inst/examples/post.qmd),
