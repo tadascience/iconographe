@@ -1,10 +1,10 @@
 # URLs need photographs and valid parameters, and make no request
 
     Code
-      unsplash_url("a")
+      unsplash_url(1)
     Condition
       Error in `unsplash_url()`:
-      ! `photo` must be Unsplash photographs, not a string.
+      ! `photo` must be Unsplash photographs or their ids, not a number.
       i Use the photo column of `unsplash_search()`.
     Code
       unsplash_url(photo, width = 0)

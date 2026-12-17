@@ -4,7 +4,7 @@
       unsplash_view(1)
     Condition
       Error in `unsplash_view()`:
-      ! `photo` must be Unsplash photographs, not a number.
+      ! `photo` must be Unsplash photographs or their ids, not a number.
       i Use the photo column of `unsplash_search()`.
     Code
       unsplash_view("../me")

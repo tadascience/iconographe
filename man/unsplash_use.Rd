@@ -7,12 +7,14 @@
 unsplash_use(photo, again = FALSE)
 }
 \arguments{
-\item{photo}{Photographs, as in the \code{photo} column of \code{\link[=unsplash_search]{unsplash_search()}}.}
+\item{photo}{Photographs, as in the \code{photo} column of \code{\link[=unsplash_search]{unsplash_search()}},
+or their ids. Ids of photographs found in this session need no request,
+others take one request each.}
 
 \item{again}{Register photographs already registered in this session.}
 }
 \value{
-\code{photo}, invisibly.
+The photographs, invisibly.
 }
 \description{
 Tells Unsplash that photographs are used: chosen for a blog post, a

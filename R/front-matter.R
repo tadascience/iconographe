@@ -24,7 +24,8 @@
 #' application, see [unsplash_credit()].
 #'
 #' @param photo A single photograph, as in the `photo` column of
-#'   [unsplash_search()].
+#'   [unsplash_search()], or its id. The id of a photograph found in this
+#'   session needs no request, another takes one.
 #' @param format `"hugodown"` or `"quarto"`.
 #' @param width Width of the image in pixels, `NULL` for Unsplash's regular
 #'   size (1080 pixels wide). Only for `"quarto"`.
@@ -64,6 +65,7 @@ unsplash_front_matter <- function(
       cli::cli_abort("{.arg alt} must be a single string.")
     }
   }
+  photo <- as_photo(photo)
 
   name <- coalesce_chr(
     vctrs::field(photo, "photographer"),

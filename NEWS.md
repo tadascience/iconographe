@@ -11,6 +11,8 @@ First release.
 
 ## Use them
 
+These functions take photographs, or their ids.
+
 * `unsplash_markdown()` gives the Markdown of a photograph and its credit,
   which inserts as is in R Markdown and Quarto documents.
 * `unsplash_credit()` credits the photographer and Unsplash, in Markdown, HTML

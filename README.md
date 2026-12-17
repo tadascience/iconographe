@@ -85,7 +85,7 @@ unsplash_view(photos$photo)
 ```
 
 `unsplash_random()` gets random photographs, and `unsplash_photo()` gets
-one from its id.
+one from its id. The functions below take an id too.
 
 ## Use it in a blog post
 

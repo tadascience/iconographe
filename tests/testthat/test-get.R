@@ -92,3 +92,61 @@ test_that("the photograph Unsplash answers with is the one returned", {
   photos <- unsplash_photo("fake-photo-a")
   expect_equal(as.character(photos$photo), "a")
 })
+
+test_that("photographs can be given by id wherever they are used", {
+  withr::local_options(iconographe.app_name = "my_blog")
+  local_key()
+  local_seen()
+  local_used()
+  api <- local_api(fake_response(fake_search_page(c("a", "b"))))
+  photo <- unsplash_search("conflict bird")$photo
+  ids <- c("a", "b")
+
+  expect_identical(unsplash_credit(ids), unsplash_credit(photo))
+  expect_identical(unsplash_url(ids, width = 8), unsplash_url(photo, width = 8))
+  expect_identical(
+    unsplash_markdown(ids, track = FALSE),
+    unsplash_markdown(photo, track = FALSE)
+  )
+  expect_identical(
+    unsplash_front_matter("a", "quarto", track = FALSE),
+    unsplash_front_matter(photo[1], "quarto", track = FALSE)
+  )
+  # Seen in the search: no other request.
+  expect_length(api$list, 1)
+})
+
+test_that("an id not seen in this session is requested, then used", {
+  withr::local_options(iconographe.app_name = "my_blog")
+  local_key()
+  local_seen()
+  local_used()
+  api <- local_api(
+    fake_response(fake_photo("a")),
+    fake_response(list(url = "x"))
+  )
+  out <- unsplash_front_matter("a")
+
+  expect_match(out, "author: \"Photographer a\"", fixed = TRUE)
+  paths <- vapply(
+    api$list,
+    function(req) httr2::url_parse(req$url)$path,
+    character(1)
+  )
+  expect_equal(paths, c("/photos/a", "/photos/a/download"))
+})
+
+test_that("invalid ids and arguments are refused before any request", {
+  local_key()
+  local_seen()
+  api <- local_api()
+  expect_snapshot(error = TRUE, {
+    unsplash_markdown("../me")
+    unsplash_credit(NA_character_)
+    unsplash_use("a b")
+    unsplash_url("a", width = 0)
+    unsplash_markdown("a", alt = 1)
+    unsplash_front_matter("a", track = NA)
+  })
+  expect_length(api$list, 0)
+})

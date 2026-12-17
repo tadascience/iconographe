@@ -20,7 +20,9 @@ unsplash_markdown(
 )
 }
 \arguments{
-\item{photo}{Photographs, as in the \code{photo} column of \code{\link[=unsplash_search]{unsplash_search()}}.}
+\item{photo}{Photographs, as in the \code{photo} column of \code{\link[=unsplash_search]{unsplash_search()}},
+or their ids. Ids of photographs found in this session need no request,
+others take one request each.}
 
 \item{format}{\code{"markdown"}, \code{"html"} or \code{"text"} (no links).}
 
