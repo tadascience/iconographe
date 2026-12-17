@@ -195,3 +195,13 @@ coalesce_chr <- function(x, y) {
   x[missing] <- y[missing]
   x
 }
+
+# Alternative text: the one from Unsplash, or the photographer's description.
+default_alt <- function(photo) {
+  alt <- coalesce_chr(
+    vctrs::field(photo, "alt_description"),
+    vctrs::field(photo, "description")
+  )
+  alt[is.na(alt)] <- ""
+  alt
+}

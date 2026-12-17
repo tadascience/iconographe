@@ -152,3 +152,13 @@ check_count <- function(
     cli::cli_abort(msg, call = call)
   }
 }
+
+check_bool <- function(
+  x,
+  arg = rlang::caller_arg(x),
+  call = rlang::caller_env()
+) {
+  if (!rlang::is_bool(x)) {
+    cli::cli_abort("{.arg {arg}} must be `TRUE` or `FALSE`.", call = call)
+  }
+}

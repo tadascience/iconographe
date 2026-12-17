@@ -75,15 +75,9 @@ unsplash_credit <- function(photo, format = c("markdown", "html", "text")) {
 #' @export
 unsplash_markdown <- function(photo, width = NULL, alt = NULL, track = TRUE) {
   check_photo(photo)
-  if (!rlang::is_bool(track)) {
-    cli::cli_abort("{.arg track} must be `TRUE` or `FALSE`.")
-  }
+  check_bool(track)
   if (is.null(alt)) {
-    alt <- coalesce_chr(
-      vctrs::field(photo, "alt_description"),
-      vctrs::field(photo, "description")
-    )
-    alt[is.na(alt)] <- ""
+    alt <- default_alt(photo)
   } else if (!is.character(alt) || !length(alt) %in% c(1, length(photo))) {
     cli::cli_abort(
       "{.arg alt} must be a character vector of length 1 or {length(photo)}."

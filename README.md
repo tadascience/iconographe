@@ -16,8 +16,7 @@ It simplifies workflows such as the one of the
 post records its photograph and photographer in its front matter.
 
 iconographe is in early development, and its functions may still change.
-Front matter is not there yet: the plan is in the
-[issues](https://github.com/tadascience/iconographe/issues).
+The plan is in the [issues](https://github.com/tadascience/iconographe/issues).
 
 iconographe is not affiliated with, or endorsed by, Unsplash.
 
@@ -49,6 +48,9 @@ photos$photo[1] |> unsplash_view()
 
 # 4. Use it: credited Markdown, and the use registered with Unsplash
 photos$photo[1] |> unsplash_markdown()
+
+# Or record it in the front matter of a post
+photos$photo[1] |> unsplash_front_matter()
 ```
 
 ## Unsplash's API guidelines
