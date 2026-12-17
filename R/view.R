@@ -1,6 +1,6 @@
 #' Preview Unsplash photographs
 #'
-#' Shows photographs, with their credit, in the Viewer pane of RStudio or
+#' Shows photographs, with their credit and id, in the Viewer pane of RStudio or
 #' Positron, or else in the browser. Several photographs are shown side by
 #' side.
 #'
@@ -9,16 +9,16 @@
 #'
 #' # Links in printed tibbles
 #'
-#' Where the console supports links, the `photo` column of
-#' [unsplash_search()] prints as "View photo":
+#' The `photo` column of [unsplash_search()] prints as the ids of the
+#' photographs, which are links where the console supports them:
 #'
-#' * In RStudio, clicking it previews the photograph with
+#' * In RStudio, clicking an id previews the photograph with
 #'   `unsplash_view()`.
 #' * In other consoles with links, such as iTerm2 or Windows Terminal, it
 #'   opens the page of the photograph on Unsplash. If yours can run code
 #'   from links, `options(cli.hyperlink_run = TRUE)` previews instead.
-#' * Elsewhere, as in Jupyter or in rendered documents, the column prints
-#'   the ids of the photographs.
+#' * Elsewhere, as in Jupyter or in rendered documents, the ids are plain
+#'   text.
 #'
 #' See [cli::ansi_has_hyperlink_support()] for how links are detected.
 #'
@@ -88,7 +88,9 @@ view_page <- function(photo, width = NULL) {
     "\">\n",
     "<figcaption>",
     unsplash_credit(photo, format = "html"),
-    "</figcaption>\n",
+    "<br><code>",
+    escape_html(vctrs::field(photo, "id")),
+    "</code></figcaption>\n",
     "</figure>"
   )
   c(

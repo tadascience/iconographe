@@ -14,6 +14,8 @@ test_that("the page shows hotlinked, credited and escaped photographs", {
   expect_match(page, "Ada &lt;script&gt;</a> on", fixed = TRUE)
   expect_match(page, "utm_source=my_blog&amp;utm_medium=referral", fixed = TRUE)
   expect_no_match(page, "<script>", fixed = TRUE)
+  expect_match(page, "<code>a</code>", fixed = TRUE)
+  expect_match(page, "<code>b</code>", fixed = TRUE)
 
   path <- unsplash_view(photo[1], width = 400)
   page <- paste(readLines(path), collapse = "\n")
@@ -83,7 +85,7 @@ test_that("printed photographs link to what the console supports", {
   local({
     local_links(run = FALSE)
     link <- photo_links(photo)
-    expect_equal(cli::ansi_strip(link), "View photo")
+    expect_equal(cli::ansi_strip(link), "a")
     expect_match(
       link,
       "https://unsplash.com/photos/a?utm_source=my_blog&utm_medium=referral",
@@ -93,7 +95,7 @@ test_that("printed photographs link to what the console supports", {
   local({
     local_links(run = TRUE)
     link <- photo_links(photo)
-    expect_equal(cli::ansi_strip(link), "View photo")
+    expect_equal(cli::ansi_strip(link), "a")
     expect_match(
       link,
       "x-r-run:iconographe::unsplash_view(\"a\")",

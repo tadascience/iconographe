@@ -48,8 +48,8 @@ applications may make 50 requests an hour.}
 A tibble with one row per photograph and columns:
 \itemize{
 \item \code{photo}: the photographs, an \verb{<unsplash_photo>} vector. They print as
-links where the console supports them (see \code{\link[=unsplash_view]{unsplash_view()}}), or else
-as their ids. \code{as.character()} gives the ids.
+their ids, with links where the console supports them (see
+\code{\link[=unsplash_view]{unsplash_view()}}). \code{as.character()} gives the ids.
 \item \code{photographer}: the name of the photographer.
 \item \code{aspect_ratio}: width divided by height: above 1 for landscape.
 \item \code{description}: the photographer's description, or else Unsplash's

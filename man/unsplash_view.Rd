@@ -19,7 +19,7 @@ The path of the temporary HTML page, invisibly. It is only opened
 in interactive sessions.
 }
 \description{
-Shows photographs, with their credit, in the Viewer pane of RStudio or
+Shows photographs, with their credit and id, in the Viewer pane of RStudio or
 Positron, or else in the browser. Several photographs are shown side by
 side.
 }
@@ -28,16 +28,16 @@ Previewing is not a use: it never registers a download with Unsplash
 (\code{\link[=unsplash_use]{unsplash_use()}} does). The images are loaded from Unsplash.
 }
 \section{Links in printed tibbles}{
-Where the console supports links, the \code{photo} column of
-\code{\link[=unsplash_search]{unsplash_search()}} prints as "View photo":
+The \code{photo} column of \code{\link[=unsplash_search]{unsplash_search()}} prints as the ids of the
+photographs, which are links where the console supports them:
 \itemize{
-\item In RStudio, clicking it previews the photograph with
+\item In RStudio, clicking an id previews the photograph with
 \code{unsplash_view()}.
 \item In other consoles with links, such as iTerm2 or Windows Terminal, it
 opens the page of the photograph on Unsplash. If yours can run code
 from links, \code{options(cli.hyperlink_run = TRUE)} previews instead.
-\item Elsewhere, as in Jupyter or in rendered documents, the column prints
-the ids of the photographs.
+\item Elsewhere, as in Jupyter or in rendered documents, the ids are plain
+text.
 }
 
 See \code{\link[cli:ansi_has_hyperlink_support]{cli::ansi_has_hyperlink_support()}} for how links are detected.

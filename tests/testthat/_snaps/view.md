@@ -30,8 +30,8 @@
       # A tibble: 2 × 9
         photo      photographer      aspect_ratio description        
         <unsplash> <chr>                    <dbl> <chr>              
-      1 View photo Photographer a             1.5 Description of a   
-      2 View photo Photographer bbbb          1.5 Description of bbbb
+      1 a          Photographer a             1.5 Description of a   
+      2 bbbb       Photographer bbbb          1.5 Description of bbbb
         created_at         
         <dttm>             
       1 2024-05-03 15:00:28

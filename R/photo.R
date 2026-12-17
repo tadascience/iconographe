@@ -129,7 +129,7 @@ obj_print_data.unsplash_photo <- function(x, ...) {
   invisible(x)
 }
 
-# A link per photograph where the console supports it, or else its id.
+# The ids, as links where the console supports them.
 #' @exportS3Method pillar::pillar_shaft
 pillar_shaft.unsplash_photo <- function(x, ...) {
   pillar::new_pillar_shaft_simple(photo_links(x), align = "left")
@@ -146,14 +146,14 @@ photo_links <- function(photo) {
     remember_photos(photo)
     ok <- is_photo_id(out)
     out[ok] <- vapply(
-      paste0("[View photo](iconographe::unsplash_view(\"", out[ok], "\"))"),
+      paste0("[", out[ok], "](iconographe::unsplash_view(\"", out[ok], "\"))"),
       function(link) as.character(cli::format_inline("{.run {link}}")),
       character(1)
     )
   } else if (isTRUE(types$href)) {
     page <- vctrs::field(photo, "page_url")
     ok <- grepl("^https://unsplash\\.com/[^[:space:][:cntrl:]]*$", page)
-    out[ok] <- cli::style_hyperlink("View photo", utm(page[ok], warn = FALSE))
+    out[ok] <- cli::style_hyperlink(out[ok], utm(page[ok], warn = FALSE))
   }
   out
 }

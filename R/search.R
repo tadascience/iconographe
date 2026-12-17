@@ -27,8 +27,8 @@
 #'
 #' @returns A tibble with one row per photograph and columns:
 #'   * `photo`: the photographs, an `<unsplash_photo>` vector. They print as
-#'     links where the console supports them (see [unsplash_view()]), or else
-#'     as their ids. `as.character()` gives the ids.
+#'     their ids, with links where the console supports them (see
+#'     [unsplash_view()]). `as.character()` gives the ids.
 #'   * `photographer`: the name of the photographer.
 #'   * `aspect_ratio`: width divided by height: above 1 for landscape.
 #'   * `description`: the photographer's description, or else Unsplash's

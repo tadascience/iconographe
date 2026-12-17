@@ -1,9 +1,9 @@
 # iconographe (development version)
 
-* `unsplash_view()` previews photographs with their credit, in the Viewer
-  pane or the browser, without registering a download (#7).
-* Printed search results have a "View photo" link per photograph where the
-  console supports links: it previews the photograph in RStudio, and opens
+* `unsplash_view()` previews photographs with their credit and id, in the
+  Viewer pane or the browser, without registering a download (#7).
+* The ids of photographs in printed search results are links where the
+  console supports them: they preview the photograph in RStudio, and open
   its page on Unsplash elsewhere (#6).
 * `unsplash_markdown()` gives the Markdown of a photograph, hotlinked from
   Unsplash, and its credit, and registers its use with Unsplash. It inserts as
