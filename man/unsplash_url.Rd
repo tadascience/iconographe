@@ -16,7 +16,9 @@ unsplash_url(
 )
 }
 \arguments{
-\item{photo}{Photographs, as in the \code{photo} column of \code{\link[=unsplash_search]{unsplash_search()}}.}
+\item{photo}{Photographs, as in the \code{photo} column of \code{\link[=unsplash_search]{unsplash_search()}},
+or their ids. Ids of photographs found in this session need no request,
+others take one request each.}
 
 \item{width, height}{Size in pixels. Give one to keep the aspect ratio.}
 
@@ -47,8 +49,7 @@ Unsplash calls hotlinking: never from a copy.
 }
 \details{
 The URLs start from the photograph's raw image and keep its query
-parameters, \code{ixid} in particular, as the API guidelines require. Making
-them makes no request.
+parameters, \code{ixid} in particular, as the API guidelines require.
 }
 \examples{
 \dontshow{if (nzchar(Sys.getenv("UNSPLASH_ACCESS_KEY"))) withAutoprint(\{ # examplesIf}

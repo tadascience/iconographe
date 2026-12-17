@@ -20,7 +20,9 @@
 #' environment variable. Without either, the links use `"iconographe"`, with
 #' a warning once per session.
 #'
-#' @param photo Photographs, as in the `photo` column of [unsplash_search()].
+#' @param photo Photographs, as in the `photo` column of [unsplash_search()],
+#'   or their ids. Ids of photographs found in this session need no request,
+#'   others take one request each.
 #' @param format `"markdown"`, `"html"` or `"text"` (no links).
 #' @param width Width of the image in pixels, `NULL` for Unsplash's regular
 #'   size (1080 pixels wide). See [unsplash_url()].
@@ -50,6 +52,7 @@ unsplash_credit <- function(
   check_photo(photo)
   format <- rlang::arg_match(format)
   check_bool(mention)
+  photo <- as_photo(photo)
 
   name <- vctrs::field(photo, "photographer")
   name <- ifelse(is.na(name), vctrs::field(photo, "username"), name)
@@ -103,13 +106,17 @@ unsplash_markdown <- function(
 ) {
   check_photo(photo)
   check_bool(track)
-  if (is.null(alt)) {
-    alt <- default_alt(photo)
-  } else if (!is.character(alt) || !length(alt) %in% c(1, length(photo))) {
+  check_bool(mention)
+  if (
+    !is.null(alt) &&
+      (!is.character(alt) || !length(alt) %in% c(1, length(photo)))
+  ) {
     cli::cli_abort(
       "{.arg alt} must be a character vector of length 1 or {length(photo)}."
     )
   }
+  photo <- as_photo(photo)
+  alt <- alt %||% default_alt(photo)
 
   url <- if (is.null(width)) {
     vctrs::field(photo, "url_regular")

@@ -59,7 +59,8 @@ test_that("front matter is copied only when asked, and after its use", {
 test_that("front matter takes one photograph and valid arguments", {
   photo <- photos_from_json(lapply(c("a", "b"), fake_photo))
   expect_snapshot(error = TRUE, {
-    unsplash_front_matter("a")
+    unsplash_front_matter(1)
+    unsplash_front_matter(c("a", "b"))
     unsplash_front_matter(photo)
     unsplash_front_matter(photo[1], "jekyll")
     unsplash_front_matter(photo[1], alt = 1)

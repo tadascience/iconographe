@@ -47,7 +47,7 @@ Pick one by its row, or by its id:
 
 ```{r}
 photo <- photos$photo[3]
-photo <- unsplash_photo("jkZs3Oi9pq0")$photo
+photo <- "jkZs3Oi9pq0"
 ```
 
 Then, depending on where it goes:

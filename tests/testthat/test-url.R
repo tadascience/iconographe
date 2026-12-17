@@ -47,7 +47,7 @@ test_that("URLs need photographs and valid parameters, and make no request", {
   photo <- photos_from_json(list(fake_photo("a")))
 
   expect_snapshot(error = TRUE, {
-    unsplash_url("a")
+    unsplash_url(1)
     unsplash_url(photo, width = 0)
     unsplash_url(photo, fit = "cover")
     unsplash_url(photo, format = "gif")

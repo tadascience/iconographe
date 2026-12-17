@@ -15,7 +15,8 @@ unsplash_front_matter(
 }
 \arguments{
 \item{photo}{A single photograph, as in the \code{photo} column of
-\code{\link[=unsplash_search]{unsplash_search()}}.}
+\code{\link[=unsplash_search]{unsplash_search()}}, or its id. The id of a photograph found in this
+session needs no request, another takes one.}
 
 \item{format}{\code{"hugodown"} or \code{"quarto"}.}
 

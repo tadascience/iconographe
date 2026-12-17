@@ -12,10 +12,10 @@
 #' A photograph is registered once per R session, however many times it is
 #' used, unless `again = TRUE`.
 #'
-#' @param photo Photographs, as in the `photo` column of [unsplash_search()].
+#' @inheritParams unsplash_url
 #' @param again Register photographs already registered in this session.
 #'
-#' @returns `photo`, invisibly.
+#' @returns The photographs, invisibly.
 #' @seealso
 #'   <https://help.unsplash.com/en/articles/2511258-guideline-triggering-a-download>
 #' @export
@@ -24,6 +24,7 @@
 #' unsplash_use(photos$photo[1])
 unsplash_use <- function(photo, again = FALSE) {
   check_photo(photo)
+  photo <- as_photo(photo)
   ids <- vctrs::field(photo, "id")
   locations <- vctrs::field(photo, "download_location")
 

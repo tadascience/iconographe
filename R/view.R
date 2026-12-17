@@ -41,13 +41,11 @@
 #' unsplash_view(photos$photo[1])
 #' unsplash_view(photos$photo)
 unsplash_view <- function(photo, width = NULL) {
-  if (is.character(photo)) {
-    photo <- photos_by_id(photo)
-  }
   check_photo(photo)
   if (length(photo) == 0) {
     cli::cli_abort("{.arg photo} must have at least one photograph.")
   }
+  photo <- as_photo(photo)
 
   # RStudio only shows pages of the session's temporary directory.
   path <- tempfile("iconographe-", fileext = ".html")

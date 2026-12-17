@@ -69,7 +69,7 @@ The results are a tibble, with one photograph per row, to filter and sort with d
 unsplash_view(photos$photo)
 ```
 
-`unsplash_random()` gets random photographs, and `unsplash_photo()` gets one from its id.
+`unsplash_random()` gets random photographs, and `unsplash_photo()` gets one from its id. The functions below take an id too.
 
 ## Use it in a blog post
 

@@ -26,11 +26,16 @@
 # front matter takes one photograph and valid arguments
 
     Code
-      unsplash_front_matter("a")
+      unsplash_front_matter(1)
     Condition
       Error in `unsplash_front_matter()`:
-      ! `photo` must be Unsplash photographs, not a string.
+      ! `photo` must be Unsplash photographs or their ids, not a number.
       i Use the photo column of `unsplash_search()`.
+    Code
+      unsplash_front_matter(c("a", "b"))
+    Condition
+      Error in `unsplash_front_matter()`:
+      ! `photo` must be a single photograph, not 2.
     Code
       unsplash_front_matter(photo)
     Condition

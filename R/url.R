@@ -5,10 +5,11 @@
 #' Unsplash calls hotlinking: never from a copy.
 #'
 #' The URLs start from the photograph's raw image and keep its query
-#' parameters, `ixid` in particular, as the API guidelines require. Making
-#' them makes no request.
+#' parameters, `ixid` in particular, as the API guidelines require.
 #'
-#' @param photo Photographs, as in the `photo` column of [unsplash_search()].
+#' @param photo Photographs, as in the `photo` column of [unsplash_search()],
+#'   or their ids. Ids of photographs found in this session need no request,
+#'   others take one request each.
 #' @param width,height Size in pixels. Give one to keep the aspect ratio.
 #' @param fit How the image fits `width` and `height` when both are given:
 #'   `"crop"` (fills the size, cutting what overflows), `"clip"` (fits within
@@ -64,6 +65,7 @@ unsplash_url <- function(
   if (!is.null(dpr)) {
     check_count(dpr, max = 5)
   }
+  photo <- as_photo(photo)
 
   params <- list(
     w = width,
@@ -106,18 +108,24 @@ crops <- c(
   "entropy"
 )
 
+# Photographs, or ids of photographs. Functions call it before checking their
+# other arguments, and as_photo() after: getting an id may take a request.
 check_photo <- function(
   x,
   arg = rlang::caller_arg(x),
   call = rlang::caller_env()
 ) {
-  if (!is_unsplash_photo(x)) {
+  if (!is_unsplash_photo(x) && !is.character(x)) {
     cli::cli_abort(
       c(
-        "{.arg {arg}} must be Unsplash photographs, not {.obj_type_friendly {x}}.",
+        "{.arg {arg}} must be Unsplash photographs or their ids, not {.obj_type_friendly {x}}.",
         i = "Use the {.field photo} column of {.fn unsplash_search}."
       ),
       call = call
     )
   }
+}
+
+as_photo <- function(x, call = rlang::caller_env()) {
+  if (is.character(x)) photos_by_id(x, call = call) else x
 }
