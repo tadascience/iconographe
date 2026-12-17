@@ -1,5 +1,16 @@
 # iconographe (development version)
 
+* `unsplash_markdown()` gives the Markdown of a photograph, hotlinked from
+  Unsplash, and its credit, and registers its use with Unsplash. It inserts as
+  is in R Markdown and Quarto documents (#9).
+* `unsplash_credit()` credits the photographer and Unsplash, in Markdown, HTML
+  or text, with links carrying the name of your Unsplash application
+  (`UNSPLASH_APP_NAME`) (#9).
+* `unsplash_use()` registers the use of photographs with Unsplash, once per
+  session, as the API guidelines require. The key is only ever sent to the
+  API (#10).
+* `unsplash_url()` builds resized or converted image URLs, keeping the `ixid`
+  parameter (#8).
 * `unsplash_search()` searches Unsplash photographs, one page or several,
   and returns a tibble with a column of photographs, an `<unsplash_photo>`
   vector (#3, #4). A `sponsor` column names the brand behind sponsored
@@ -7,8 +18,8 @@
 * Search results print the columns that help to choose a photograph:
   `photo`, `photographer`, `aspect_ratio`, `description` and `created_at`.
   `width`, `height`, `color` and `sponsor` are named below, and `sponsor`
-  shows when a photograph is sponsored. The `id` column is gone: `photo`
-  prints as the id, and `as.character(photo)` gives it.
+  shows when a photograph is sponsored. Photographs print as their ids,
+  which `as.character()` gives.
 * Requests send the access key from `UNSPLASH_ACCESS_KEY` in a header only,
   and turn API errors into classed conditions. `unsplash_rate_limit()`
   reports the remaining requests (#2).

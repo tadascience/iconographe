@@ -25,6 +25,7 @@ Imports:
     vctrs (>= 0.6.0)
 Suggests:
     dplyr,
+    knitr,
     testthat (>= 3.0.0),
     withr
 Encoding: UTF-8

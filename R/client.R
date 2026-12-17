@@ -25,10 +25,36 @@ unsplash_key <- function(call = rlang::caller_env()) {
 # A request to the API. The key only ever goes in the Authorization header,
 # which httr2 redacts when printing the request: never in the URL.
 unsplash_request <- function(path, ..., call = rlang::caller_env()) {
-  key <- unsplash_key(call = call)
   httr2::request(unsplash_base_url) |>
     httr2::req_url_path_append(path) |>
     httr2::req_url_query(...) |>
+    unsplash_authorise(call = call)
+}
+
+# A request to a URL the API returned, such as a photograph's
+# download_location. The key goes only to the API itself: any other URL is
+# refused before the request is made.
+unsplash_request_url <- function(url, call = rlang::caller_env()) {
+  parsed <- tryCatch(httr2::url_parse(url), error = function(e) NULL)
+  ok <- !is.null(parsed) &&
+    identical(parsed$scheme, "https") &&
+    identical(parsed$hostname, "api.unsplash.com") &&
+    is.null(parsed$username) &&
+    is.null(parsed$port)
+  if (!ok) {
+    cli::cli_abort(
+      "Not an Unsplash API URL: {.url {url}}.",
+      class = c("iconographe_error_url", "iconographe_error"),
+      call = call
+    )
+  }
+  httr2::request(url) |>
+    unsplash_authorise(call = call)
+}
+
+unsplash_authorise <- function(req, call = rlang::caller_env()) {
+  key <- unsplash_key(call = call)
+  req |>
     httr2::req_headers(`Accept-Version` = "v1") |>
     httr2::req_headers_redacted(Authorization = paste("Client-ID", key)) |>
     httr2::req_user_agent(
