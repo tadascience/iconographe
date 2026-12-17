@@ -22,6 +22,9 @@ jobs:
           - {os: ubuntu-latest, r: devel, http-user-agent: release}
           - {os: ubuntu-latest, r: release}
           - {os: ubuntu-latest, r: oldrel-1}
+        # macOS runners are scarce, and the package is checked on macOS
+        # locally: macOS runs on main and on demand, not on pull requests.
+        exclude: ${{ github.event_name == 'pull_request' && fromJSON('[{"config":{"os":"macos-latest","r":"release"}}]') || fromJSON('[]') }}
     env:
       # English messages, so logs and test expectations can be quoted as is.
       LANGUAGE: en
