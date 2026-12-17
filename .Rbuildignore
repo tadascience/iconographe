@@ -4,8 +4,9 @@
 ^AGENTS\.md$
 ^CLAUDE\.md$
 ^CONTRIBUTING\.md$
-^README\.md$
+^README\.Rmd$
 ^air\.toml$
 ^\.claude$
 ^\.github$
 ^\.git$
+^cran-comments\.md$
