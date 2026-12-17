@@ -5,3 +5,29 @@ template:
 
 home:
   title: Find, preview and credit Unsplash photographs for blogs and documents
+
+reference:
+- title: Find photographs
+  contents:
+  - unsplash_search
+  - unsplash_photo
+  - unsplash_view
+- title: Use them
+  desc: >
+    Credited and hotlinked, with their use registered with Unsplash.
+  contents:
+  - unsplash_markdown
+  - unsplash_front_matter
+  - unsplash_url
+  - unsplash_use
+- title: Helpers
+  contents:
+  - unsplash_rate_limit
+  - is_unsplash_photo
+
+articles:
+- title: Articles
+  navbar: ~
+  contents:
+  - articles/api-key
+  - articles/blog-post
