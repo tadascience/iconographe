@@ -8,7 +8,7 @@
 \description{
 \if{html}{\figure{logo.svg}{options: style='float: right' alt='logo' width='120'}}
 
-Find a photograph for a blog post or document without leaving the console. Search the 'Unsplash' API \url{https://unsplash.com/documentation}, get tidy tibbles of photographs, preview them, and generate 'Markdown' or front matter that credits the photographer. Using a photograph is registered with 'Unsplash', as its API guidelines require. Not affiliated with 'Unsplash'.
+Find a photograph for a blog post or document without leaving the console. Search 'Unsplash' \url{https://unsplash.com/documentation}, get tidy tibbles of photographs, preview them, and generate 'Markdown' or front matter that credits the photographer. Using a photograph is registered with 'Unsplash', as its guidelines require. Not affiliated with 'Unsplash'.
 }
 \seealso{
 Useful links:
