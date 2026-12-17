@@ -73,11 +73,7 @@ view_page <- function(photo, width = NULL) {
   } else {
     url <- unsplash_url(photo, width = width)
   }
-  alt <- coalesce_chr(
-    vctrs::field(photo, "alt_description"),
-    vctrs::field(photo, "description")
-  )
-  alt[is.na(alt)] <- ""
+  alt <- default_alt(photo)
 
   figures <- paste0(
     "<figure>\n",

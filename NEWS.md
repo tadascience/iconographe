@@ -1,5 +1,8 @@
 # iconographe (development version)
 
+* `unsplash_front_matter()` gives the YAML that records a photograph and its
+  photographer in a blog post, for hugodown sites such as the tidyverse blog
+  or for Quarto, and registers its use with Unsplash (#11).
 * `unsplash_view()` previews photographs with their credit and id, in the
   Viewer pane or the browser, without registering a download (#7).
 * The ids of photographs in printed search results are links where the
