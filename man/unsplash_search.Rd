@@ -25,7 +25,7 @@ unsplash_search(
 \item{orientation}{Only photographs of this orientation: \code{"landscape"},
 \code{"portrait"} or \code{"squarish"}. \code{NULL}, the default, for all.}
 
-\item{color}{Only photographs of this colour: \code{"black_and_white"},
+\item{color}{Only photographs of this color: \code{"black_and_white"},
 \code{"black"}, \code{"white"}, \code{"yellow"}, \code{"orange"}, \code{"red"}, \code{"purple"},
 \code{"magenta"}, \code{"green"}, \code{"teal"} or \code{"blue"}. \code{NULL} for all.}
 
@@ -56,7 +56,7 @@ their ids, with links where the console supports them (see
 alternative text.
 \item \code{created_at}: when the photograph was published.
 \item \code{width}, \code{height}: dimensions of the original, in pixels.
-\item \code{color}: the dominant colour, as a hexadecimal code.
+\item \code{color}: the dominant color, as a hexadecimal code.
 \item \code{sponsor}: the brand that sponsors the photograph, or \code{NA}. Unsplash
 mixes sponsored photographs into search results; leave them out with
 \code{dplyr::filter(photos, is.na(sponsor))}.

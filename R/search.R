@@ -12,7 +12,7 @@
 #' @param ... These dots are for future extensions and must be empty.
 #' @param orientation Only photographs of this orientation: `"landscape"`,
 #'   `"portrait"` or `"squarish"`. `NULL`, the default, for all.
-#' @param color Only photographs of this colour: `"black_and_white"`,
+#' @param color Only photographs of this color: `"black_and_white"`,
 #'   `"black"`, `"white"`, `"yellow"`, `"orange"`, `"red"`, `"purple"`,
 #'   `"magenta"`, `"green"`, `"teal"` or `"blue"`. `NULL` for all.
 #' @param order_by `"relevant"` (the default) or `"latest"`.
@@ -35,7 +35,7 @@
 #'     alternative text.
 #'   * `created_at`: when the photograph was published.
 #'   * `width`, `height`: dimensions of the original, in pixels.
-#'   * `color`: the dominant colour, as a hexadecimal code.
+#'   * `color`: the dominant color, as a hexadecimal code.
 #'   * `sponsor`: the brand that sponsors the photograph, or `NA`. Unsplash
 #'     mixes sponsored photographs into search results; leave them out with
 #'     `dplyr::filter(photos, is.na(sponsor))`.
