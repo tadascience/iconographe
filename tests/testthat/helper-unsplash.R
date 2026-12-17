@@ -132,3 +132,11 @@ local_api <- function(..., env = parent.frame()) {
   )
   requests
 }
+
+# Forgets the photographs registered in this session, for one test.
+local_used <- function(env = parent.frame()) {
+  state <- utils::getFromNamespace("the", "iconographe")
+  old <- state$used
+  state$used <- character()
+  withr::defer(state$used <- old, envir = env)
+}

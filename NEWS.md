@@ -1,5 +1,16 @@
 # iconographe (development version)
 
+* `unsplash_markdown()` gives the Markdown of a photograph, hotlinked from
+  Unsplash, and its credit, and registers its use with Unsplash. It inserts as
+  is in R Markdown and Quarto documents (#9).
+* `unsplash_credit()` credits the photographer and Unsplash, in Markdown, HTML
+  or text, with links carrying the name of your Unsplash application
+  (`UNSPLASH_APP_NAME`) (#9).
+* `unsplash_use()` registers the use of photographs with Unsplash, once per
+  session, as the API guidelines require. The key is only ever sent to the
+  API (#10).
+* `unsplash_url()` builds resized or converted image URLs, keeping the `ixid`
+  parameter (#8).
 * `unsplash_search()` searches Unsplash photographs, one page or several,
   and returns a tibble with a column of photographs, an `<unsplash_photo>`
   vector (#3, #4). A `sponsor` column names the brand behind sponsored
