@@ -114,8 +114,9 @@ unsplash_markdown <- function(photo, width = NULL, alt = NULL, track = TRUE) {
 # Links back to Unsplash carry the application's name, as the API
 # guidelines require. Appended to the URL as it is, rather than rebuilt,
 # which would encode the @ of profile URLs.
-utm <- function(url) {
-  app <- utils::URLencode(app_name(), reserved = TRUE)
+# Printing does not warn about a missing name: producing a credit does.
+utm <- function(url, warn = TRUE) {
+  app <- utils::URLencode(app_name(warn), reserved = TRUE)
   query <- paste0("utm_source=", app, "&utm_medium=referral")
   sep <- ifelse(grepl("?", url, fixed = TRUE), "&", "?")
   out <- paste0(url, sep, query)
@@ -123,21 +124,23 @@ utm <- function(url) {
   out
 }
 
-app_name <- function() {
+app_name <- function(warn = TRUE) {
   app <- getOption("iconographe.app_name")
   if (is.null(app)) {
     app <- Sys.getenv("UNSPLASH_APP_NAME")
   }
   if (!rlang::is_string(app) || !nzchar(app)) {
-    cli::cli_warn(
-      c(
-        "No Unsplash application name: links to Unsplash use {.val iconographe}.",
-        i = "Set {.envvar UNSPLASH_APP_NAME} to the name of your Unsplash
-             application, for example in {.file ~/.Renviron}."
-      ),
-      .frequency = "once",
-      .frequency_id = "iconographe_app_name"
-    )
+    if (warn) {
+      cli::cli_warn(
+        c(
+          "No Unsplash application name: links to Unsplash use {.val iconographe}.",
+          i = "Set {.envvar UNSPLASH_APP_NAME} to the name of your Unsplash
+               application, for example in {.file ~/.Renviron}."
+        ),
+        .frequency = "once",
+        .frequency_id = "iconographe_app_name"
+      )
+    }
     app <- "iconographe"
   }
   app

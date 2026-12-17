@@ -140,3 +140,26 @@ local_used <- function(env = parent.frame()) {
   state$used <- character()
   withr::defer(state$used <- old, envir = env)
 }
+
+# Forgets the photographs seen in this session, for one test.
+local_seen <- function(env = parent.frame()) {
+  state <- utils::getFromNamespace("the", "iconographe")
+  old <- state$seen
+  state$seen <- new.env(parent = emptyenv())
+  withr::defer(state$seen <- old, envir = env)
+}
+
+# A console that shows links, and runs code from them or not.
+local_links <- function(run = FALSE, env = parent.frame()) {
+  withr::local_options(
+    cli.hyperlink = TRUE,
+    cli.hyperlink_run = run,
+    cli.hyperlink_run_url_format = NULL,
+    .local_envir = env
+  )
+  withr::local_envvar(
+    R_CLI_HYPERLINK_MODE = NA,
+    RSTUDIO = NA,
+    .local_envir = env
+  )
+}
