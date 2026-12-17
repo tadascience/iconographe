@@ -24,6 +24,11 @@ air format .
   signatures are proposals until the maintainer agrees them.
 - Tests never need network access or credentials: mock HTTP responses
   with fabricated fixtures.
+- Reviews, checks and agents never call the live Unsplash API, and never
+  read the maintainer's key. Run R with `--vanilla` or with
+  `UNSPLASH_ACCESS_KEY` set to an empty value, so that `~/.Renviron` is not
+  used and examples skip. Only the maintainer runs live checks, or asks
+  for them.
 
 ## Unsplash API invariants
 
