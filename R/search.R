@@ -26,18 +26,23 @@
 #'   applications may make 50 requests an hour.
 #'
 #' @returns A tibble with one row per photograph and columns:
-#'   * `photo`: the photographs, an `<unsplash_photo>` vector.
-#'   * `id`, `photographer`: the photograph's id and the name of its
-#'     photographer.
-#'   * `sponsor`: the brand that sponsors the photograph, or `NA`. Unsplash
-#'     mixes sponsored photographs into search results; leave them out with
-#'     `dplyr::filter(photos, is.na(sponsor))`.
-#'   * `width`, `height`, `aspect_ratio`: dimensions of the original, in
-#'     pixels.
-#'   * `color`: the dominant colour, as a hexadecimal code.
+#'   * `photo`: the photographs, an `<unsplash_photo>` vector. They print as
+#'     their ids, and `as.character()` gives the ids.
+#'   * `photographer`: the name of the photographer.
+#'   * `aspect_ratio`: width divided by height: above 1 for landscape.
 #'   * `description`: the photographer's description, or else Unsplash's
 #'     alternative text.
 #'   * `created_at`: when the photograph was published.
+#'   * `width`, `height`: dimensions of the original, in pixels.
+#'   * `color`: the dominant colour, as a hexadecimal code.
+#'   * `sponsor`: the brand that sponsors the photograph, or `NA`. Unsplash
+#'     mixes sponsored photographs into search results; leave them out with
+#'     `dplyr::filter(photos, is.na(sponsor))`.
+#'
+#'   The last four columns are left out of the printout, and named below it,
+#'   to leave room for the description; `sponsor` shows when a photograph is
+#'   sponsored. Columns you add always show, and so do all columns once you
+#'   select some.
 #'
 #'   Its `total` attribute is the number of photographs matching the query.
 #' @export
