@@ -15,7 +15,8 @@ It simplifies workflows such as the one of the
 [tidyverse blog](https://github.com/tidyverse/tidyverse.org), where every
 post records its photograph and photographer in its front matter.
 
-iconographe is in early development: nothing works yet. The plan is in the
+iconographe is in early development, and its functions may still change.
+Front matter is not there yet: the plan is in the
 [issues](https://github.com/tadascience/iconographe/issues).
 
 iconographe is not affiliated with, or endorsed by, Unsplash.
@@ -30,7 +31,7 @@ GitHub with [pak](https://pak.r-lib.org/):
 pak::pak("tadascience/iconographe")
 ```
 
-## Planned workflow
+## Workflow
 
 ```r
 library(iconographe)

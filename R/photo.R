@@ -129,10 +129,33 @@ obj_print_data.unsplash_photo <- function(x, ...) {
   invisible(x)
 }
 
-# Left-aligned ids for now. Clickable links come with #6.
+# The ids, as links where the console supports them.
 #' @exportS3Method pillar::pillar_shaft
 pillar_shaft.unsplash_photo <- function(x, ...) {
-  pillar::new_pillar_shaft_simple(format(x), align = "left")
+  pillar::new_pillar_shaft_simple(photo_links(x), align = "left")
+}
+
+# Links run unsplash_view() where the console runs code (RStudio), or else
+# open the page of the photograph. They carry its id only.
+photo_links <- function(photo) {
+  out <- format(photo)
+  types <- cli::ansi_hyperlink_types()
+
+  if (isTRUE(as.logical(types$run))) {
+    # Photographs may come from a file: the click still needs no request.
+    remember_photos(photo)
+    ok <- is_photo_id(out)
+    out[ok] <- vapply(
+      paste0("[", out[ok], "](iconographe::unsplash_view(\"", out[ok], "\"))"),
+      function(link) as.character(cli::format_inline("{.run {link}}")),
+      character(1)
+    )
+  } else if (isTRUE(types$href)) {
+    page <- vctrs::field(photo, "page_url")
+    ok <- grepl("^https://unsplash\\.com/[^[:space:][:cntrl:]]*$", page)
+    out[ok] <- cli::style_hyperlink(out[ok], utm(page[ok], warn = FALSE))
+  }
+  out
 }
 
 #' @exportS3Method vctrs::vec_ptype_abbr
