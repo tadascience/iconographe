@@ -12,11 +12,12 @@ Description: Helps include a photograph in a blog post or document. Searches
     a chosen photograph as the 'Unsplash' API guidelines require. Not
     affiliated with 'Unsplash'.
 License: MIT + file LICENSE
-URL: https://github.com/tadascience/iconographe
+URL: https://tada.science/iconographe/, https://github.com/tadascience/iconographe
 BugReports: https://github.com/tadascience/iconographe/issues
 Depends:
     R (>= 4.2)
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
+Config/Needs/website: tadascience/tada.pkgdown
 Config/testthat/edition: 3
 Config/roxygen2/version: 8.1.2

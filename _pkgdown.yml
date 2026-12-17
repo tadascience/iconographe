@@ -1,0 +1,7 @@
+url: https://tada.science/iconographe/
+
+template:
+  package: tada.pkgdown
+
+home:
+  title: Find, preview and credit Unsplash photographs for blogs and documents
