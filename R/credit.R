@@ -8,7 +8,9 @@
 #' `unsplash_markdown()` gives the Markdown of a photograph and its credit,
 #' ready for a blog post or a Quarto document. Using a photograph this way
 #' registers its use with Unsplash ([unsplash_use()]), unless `track =
-#' FALSE`. Its image is hotlinked: the document loads it from Unsplash.
+#' FALSE`. Its image is hotlinked: the document loads it from Unsplash. The
+#' credit is on the line below the image, in the same paragraph, so that
+#' Quarto and R Markdown do not show the alternative text as a caption.
 #'
 #' # Application name
 #'
@@ -90,12 +92,14 @@ unsplash_markdown <- function(photo, width = NULL, alt = NULL, track = TRUE) {
     unsplash_url(photo, width = width)
   }
   credit <- unsplash_credit(photo, format = "markdown")
+  # One paragraph, with a line break: Pandoc and Quarto make a figure of an
+  # image alone in its paragraph, and show its alternative text as a caption.
   out <- paste0(
     "![",
     escape_markdown(alt),
     "](",
     url,
-    ")\n\n",
+    ")\\\n",
     credit
   )
 

@@ -37,7 +37,9 @@ Unsplash.
 \details{
 \code{unsplash_markdown()} gives the Markdown of a photograph and its credit,
 ready for a blog post or a Quarto document. Using a photograph this way
-registers its use with Unsplash (\code{\link[=unsplash_use]{unsplash_use()}}), unless \code{track = FALSE}. Its image is hotlinked: the document loads it from Unsplash.
+registers its use with Unsplash (\code{\link[=unsplash_use]{unsplash_use()}}), unless \code{track = FALSE}. Its image is hotlinked: the document loads it from Unsplash. The
+credit is on the line below the image, in the same paragraph, so that
+Quarto and R Markdown do not show the alternative text as a caption.
 }
 \section{Application name}{
 Links to Unsplash carry \verb{utm_source=<application>&utm_medium=referral},

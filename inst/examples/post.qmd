@@ -1,0 +1,27 @@
+---
+title: "A blog post with a photograph"
+format: html
+---
+
+This post shows a photograph from Unsplash, and credits its photographer. It
+needs the knitr engine, and an access key in `UNSPLASH_ACCESS_KEY`.
+
+The photograph was chosen from the console:
+
+```r
+photos <- iconographe::unsplash_search("conflict bird")
+iconographe::unsplash_view(photos$photo)
+```
+
+Its id is all the document needs. `cache: true` keeps the result, so that
+only the first render asks Unsplash for the photograph and registers its use.
+
+```{r}
+#| label: photograph
+#| echo: false
+#| cache: true
+photos <- iconographe::unsplash_photo("6zR3rFwom1s")
+iconographe::unsplash_markdown(photos$photo, width = 1200)
+```
+
+Then comes the post.
