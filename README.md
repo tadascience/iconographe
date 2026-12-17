@@ -26,16 +26,11 @@ iconographe is not affiliated with, or endorsed by, Unsplash.
 
 ## Installation
 
-Install iconographe from CRAN, with [pak](https://pak.r-lib.org/):
+iconographe is not on CRAN yet. Install the development version from
+GitHub with [pak](https://pak.r-lib.org/):
 
 ``` r
 # install.packages("pak")
-pak::pak("iconographe")
-```
-
-Or install the development version from GitHub:
-
-``` r
 pak::pak("tadascience/iconographe")
 ```
 
