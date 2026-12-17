@@ -22,6 +22,11 @@
 #'
 #' See [cli::ansi_has_hyperlink_support()] for how links are detected.
 #'
+#' Photographs restored from an earlier session, with `readRDS()` or a saved
+#' workspace, only print properly once iconographe is loaded: run
+#' `library(iconographe)` first. After a call such as
+#' `iconographe::unsplash_search()`, it already is.
+#'
 #' @param photo Photographs, as in the `photo` column of [unsplash_search()],
 #'   or their ids. Ids of photographs found in this session need no request,
 #'   others take one request each.

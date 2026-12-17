@@ -41,6 +41,11 @@ the ids of the photographs.
 }
 
 See \code{\link[cli:ansi_has_hyperlink_support]{cli::ansi_has_hyperlink_support()}} for how links are detected.
+
+Photographs restored from an earlier session, with \code{readRDS()} or a saved
+workspace, only print properly once iconographe is loaded: run
+\code{library(iconographe)} first. After a call such as
+\code{iconographe::unsplash_search()}, it already is.
 }
 
 \examples{
